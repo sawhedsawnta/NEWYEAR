@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 | Warm Wishes from MURMU FAMILY</title>
+    <meta name="description" content="Warm New Year 2027 wishes from MURMU FAMILY. May the new year bring joy, peace, prosperity, and togetherness.">
+
+    <!-- Google Fonts: Great Vibes, Playfair Display, Poppins, Noto Serif Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            DEFAULT: '#4A0E17',
+                            dark: '#30080E',
+                            light: '#681622',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F0D87E',
+                            dark: '#A68621',
+                        },
+                        ivory: '#FAF6F0',
+                        cream: '#F3ECE1',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                        hindi: ['"Noto Serif Devanagari"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Base Styles */
+        body {
+            background-color: #FAF6F0;
+            color: #30080E;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Mandala Radial Backdrop */
+        .mandala-bg {
+            background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        /* Floating Golden Petals & Sparkles Animation */
+        .sparkle-petal {
+            position: fixed;
+            top: -10vh;
+            z-index: 40;
+            pointer-events: none;
+            animation: fall linear infinite, sway ease-in-out infinite alternate;
+            opacity: 0.85;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10vh;
+                transform: rotate(0deg) scale(0.9);
+            }
+            100% {
+                top: 105vh;
+                transform: rotate(360deg) scale(1.1);
+            }
+        }
+
+        @keyframes sway {
+            0% { margin-left: -22px; }
+            100% { margin-left: 22px; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Double Gold Decorative Border */
+        .gold-frame {
+            border: 1px solid #D4AF37;
+            position: relative;
+        }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Navbar Scrolled State */
+        .nav-scrolled {
+            background-color: rgba(48, 8, 14, 0.96);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Gentle Pulse for Heart */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        /* Music Button Spin when playing */
+        @keyframes slow-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .music-playing {
+            animation: slow-spin 6s linear infinite;
+        }
+
+        /* Envelope (Chitthi) Opening Screen Styles */
+        #envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #681622 0%, #30080E 100%);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+        }
+        #envelope-overlay.opened {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .envelope-wrapper {
+            position: relative;
+            width: min(92vw, 440px);
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(145deg, #5C121D, #3A0910);
+            border: 2px solid #D4AF37;
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 35px rgba(212, 175, 55, 0.25);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            background: linear-gradient(180deg, #6E1825 0%, #4A0E17 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top: 1px solid rgba(240, 216, 126, 0.5);
+            transform-origin: top center;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+        #envelope-overlay.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .wax-seal-btn {
+            position: relative;
+            z-index: 3;
+            width: 84px;
+            height: 84px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #F0D87E 0%, #D4AF37 55%, #9E7B14 100%);
+            border: 3px solid #FAF6F0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .wax-seal-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.7);
+        }
+        .seal-pulse {
+            animation: heartbeat 2.2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-maroon-dark">
+
+    <!-- 0. Interactive Envelope (Chitthi) Opening Screen -->
+    <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Open New Year Greeting Letter">
+        <div class="text-center px-4">
+            <p class="font-serif italic text-gold-light text-lg sm:text-xl mb-6 tracking-wide">
+                A New Year Letter For You
+            </p>
+
+            <!-- Royal Maroon Envelope -->
+            <div class="envelope-wrapper mx-auto flex flex-col items-center justify-center gold-frame">
+                <!-- Decorative Envelope Flap -->
+                <div class="envelope-flap"></div>
+
+                <!-- Circular Golden Wax Seal Button -->
+                <button
+                    id="open-seal-btn"
+                    type="button"
+                    aria-label="Tap the seal to open"
+                    class="wax-seal-btn seal-pulse mt-6"
+                >
+                    <span class="font-serif font-bold text-maroon-dark text-2xl tracking-wider">MF</span>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-ivory/90 mt-8 font-medium">
+                Tap The Seal To Open
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Golden Petals & Sparkles Container -->
+    <div id="sparkles-container" aria-hidden="true"></div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 text-ivory py-4 px-6">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#home" class="font-serif font-semibold text-xl sm:text-2xl text-gold-light tracking-normal hover:text-white transition">
+                MURMU FAMILY
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#home" class="hover:text-gold-light transition">Home</a>
+                <a href="#count" class="hover:text-gold-light transition">Countdown</a>
+                <a href="#wishes" class="hover:text-gold-light transition">Our Wishes</a>
+                <a href="#blessings" class="px-5 py-2 border border-gold-light text-gold-light rounded-full hover:bg-gold hover:text-maroon-dark transition">Send a Wish</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden text-gold-light focus:outline-none p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 px-2 space-y-3 text-center text-sm font-medium tracking-wide bg-maroon-dark/95 rounded-2xl border border-gold/30 p-4 shadow-xl">
+            <a href="#home" class="block py-2 hover:text-gold-light transition mobile-link">Home</a>
+            <a href="#count" class="block py-2 hover:text-gold-light transition mobile-link">Countdown</a>
+            <a href="#wishes" class="block py-2 hover:text-gold-light transition mobile-link">Our Wishes</a>
+            <a href="#blessings" class="block py-2.5 mt-2 bg-gold text-maroon-dark font-semibold rounded-full mobile-link">Send a Wish</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-maroon-dark via-maroon to-maroon-dark text-ivory overflow-hidden px-4 py-24">
+        <!-- Decorative Corner Mandala SVGs -->
+        <svg class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 text-gold/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M100,10 C115,40 160,85 190,100 C160,115 115,160 100,190 C85,160 40,115 10,100 C40,85 85,40 100,10 Z" opacity="0.5"/>
+            <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6,6"/>
+            <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <svg class="absolute -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 text-gold/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M100,10 C115,40 160,85 190,100 C160,115 115,160 100,190 C85,160 40,115 10,100 C40,85 85,40 100,10 Z" opacity="0.5"/>
+            <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6,6"/>
+            <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Hero Inner Card -->
+        <div class="relative z-10 max-w-3xl w-full text-center p-8 sm:p-14 rounded-3xl gold-frame bg-maroon-dark/45 backdrop-blur-sm shadow-2xl">
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-gold-light mb-3 font-medium">
+                Cheers To A New Beginning
+            </p>
+
+            <!-- Main Greeting Title -->
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-gold-light drop-shadow-md leading-snug mb-1">
+                Happy New Year
+            </h1>
+            <p class="font-serif text-5xl sm:text-7xl font-bold tracking-wider text-ivory drop-shadow mb-6">
+                2027
+            </p>
+
+            <div class="flex items-center justify-center my-4">
+                <span class="h-[1px] w-12 sm:w-20 bg-gold/60"></span>
+                <svg class="w-5 h-5 text-gold mx-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/>
+                </svg>
+                <span class="h-[1px] w-12 sm:w-20 bg-gold/60"></span>
+            </div>
+
+            <!-- Warm Subtitle -->
+            <p class="font-serif text-lg sm:text-2xl text-gold-light/95 tracking-normal mb-8">
+                With Best Wishes From <span class="font-semibold text-ivory">MURMU FAMILY</span>
+            </p>
+
+            <!-- CTA Button -->
+            <div>
+                <a href="#count" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-maroon-dark font-semibold px-8 py-3.5 rounded-full shadow-lg hover:shadow-gold/40 hover:scale-105 transition-all duration-300 text-sm sm:text-base tracking-wide">
+                    <span>Countdown to 2027</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Live New Year 2027 Countdown Section (id="count") -->
+    <section id="count" class="py-20 sm:py-24 px-4 bg-cream mandala-bg relative">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <p class="text-xs uppercase tracking-widest text-gold-dark font-semibold mb-2">Counting Down The Moments</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-maroon font-bold mb-4">Until 2027 Begins</h2>
+            <div class="w-24 h-[2px] bg-gold mx-auto mb-12"></div>
+
+            <!-- Countdown Grid -->
+            <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-ivory rounded-2xl p-6 border border-gold/60 shadow-md hover:-translate-y-1 transition duration-300">
+                    <span id="days" class="block font-serif text-4xl sm:text-6xl font-bold text-maroon">00</span>
+                    <span class="block text-xs sm:text-sm uppercase tracking-wider text-gold-dark mt-2 font-medium">Days</span>
+                </div>
+                <div class="bg-ivory rounded-2xl p-6 border border-gold/60 shadow-md hover:-translate-y-1 transition duration-300">
+                    <span id="hours" class="block font-serif text-4xl sm:text-6xl font-bold text-maroon">00</span>
+                    <span class="block text-xs sm:text-sm uppercase tracking-wider text-gold-dark mt-2 font-medium">Hours</span>
+                </div>
+                <div class="bg-ivory rounded-2xl p-6 border border-gold/60 shadow-md hover:-translate-y-1 transition duration-300">
+                    <span id="minutes" class="block font-serif text-4xl sm:text-6xl font-bold text-maroon">00</span>
+                    <span class="block text-xs sm:text-sm uppercase tracking-wider text-gold-dark mt-2 font-medium">Minutes</span>
+                </div>
+                <div class="bg-ivory rounded-2xl p-6 border border-gold/60 shadow-md hover:-translate-y-1 transition duration-300">
+                    <span id="seconds" class="block font-serif text-4xl sm:text-6xl font-bold text-maroon">00</span>
+                    <span class="block text-xs sm:text-sm uppercase tracking-wider text-gold-dark mt-2 font-medium">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Message shown once New Year 2027 is reached -->
+            <div id="countdown-done" class="hidden bg-maroon text-gold-light rounded-2xl p-8 border border-gold shadow-xl">
+                <h3 class="font-script text-4xl sm:text-6xl mb-2">Happy New Year 2027!</h3>
+                <p class="font-serif italic text-ivory">Wishing you a dazzling year filled with love, laughter, and endless blessings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5 Bible Verse / Blessings Section -->
+    <section id="verse" class="py-16 sm:py-20 px-4 bg-maroon text-ivory relative overflow-hidden">
+        <!-- Subtle Golden Glow -->
+        <div class="absolute inset-0 mandala-bg pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto relative z-10 reveal">
+            <div class="bg-maroon-dark/80 rounded-3xl p-8 sm:p-12 gold-frame shadow-2xl text-center">
+                <!-- Decorative Opening Quote Icon -->
+                <div class="flex justify-center mb-4">
+                    <svg class="w-10 h-10 text-gold/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                </div>
+
+                <!-- Hindi Scripture Quote -->
+                <p class="font-hindi text-xl sm:text-3xl text-ivory leading-relaxed sm:leading-loose font-normal mb-6">
+                    &ldquo;अतीत में अटकने के बजाय आगे देखें, क्योंकि परमेश्वर कठिन रास्तों में भी नई राह बनाते हैं।&rdquo;
+                </p>
+
+                <!-- Decorative Gold Divider -->
+                <div class="flex items-center justify-center my-4">
+                    <span class="h-[1px] w-12 sm:w-20 bg-gold/60"></span>
+                    <svg class="w-4 h-4 text-gold mx-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/>
+                    </svg>
+                    <span class="h-[1px] w-12 sm:w-20 bg-gold/60"></span>
+                </div>
+
+                <!-- Verse Reference -->
+                <p class="font-hindi text-base sm:text-xl text-gold-light font-semibold tracking-wide">
+                    यशायाह 43:18–19
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Family Portrait & Message Section -->
+    <section id="wishes" class="py-20 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="reveal">
+                <p class="text-xs uppercase tracking-widest text-gold-dark font-semibold mb-2">A Note From Our Hearts</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-maroon font-bold mb-4">With Love &amp; Blessings</h2>
+                <div class="w-24 h-[2px] bg-gold mx-auto mb-14"></div>
+            </div>
+
+            <!-- Single Centered Gold-Framed Family Portrait Card -->
+            <div class="max-w-3xl mx-auto mb-14 reveal">
+                <div class="rounded-3xl p-3 sm:p-4 bg-cream gold-frame shadow-[0_0_35px_rgba(212,175,55,0.35)]">
+                    <div class="overflow-hidden rounded-2xl border-2 border-gold/60 bg-maroon-dark/10">
+                        <img
+                            src="Capture.PNG"
+                            alt="MURMU FAMILY"
+                            onerror="this.src='https://placehold.co/1200x800/4A0E17/F0D87E?text=MURMU+FAMILY'"
+                            class="w-full h-auto max-h-[520px] object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                        >
+                    </div>
+                </div>
+                <h3 class="font-serif font-bold text-2xl sm:text-4xl text-maroon tracking-wide mt-6">MURMU FAMILY</h3>
+            </div>
+
+            <!-- Heartfelt New Year Message Card -->
+            <div class="max-w-3xl mx-auto bg-cream rounded-3xl p-8 sm:p-12 gold-frame shadow-xl reveal">
+                <p class="font-serif italic text-lg sm:text-2xl text-maroon leading-relaxed mb-6">
+                    "As we step into a brand-new year, our hearts are filled with gratitude for every family member and dear friend who has made our journey brighter."
+                </p>
+                <p class="text-sm sm:text-base text-maroon-dark/85 leading-relaxed font-normal mb-6">
+                    May <strong class="font-semibold text-maroon">2027</strong> bring you boundless <span class="text-gold-dark font-medium">joy</span>, lasting <span class="text-gold-dark font-medium">peace</span>, abundant <span class="text-gold-dark font-medium">prosperity</span>, and cherished moments of <span class="text-gold-dark font-medium">togetherness</span> with the ones you love. Here's to fresh dreams, good health, and beautiful memories ahead!
+                </p>
+                <p class="font-serif font-semibold text-2xl sm:text-3xl text-gold-dark tracking-normal">
+                    With Love, MURMU FAMILY
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Blessings / Wishes Form -->
+    <section id="blessings" class="py-20 sm:py-24 px-4 bg-maroon text-ivory relative overflow-hidden">
+        <div class="max-w-2xl mx-auto relative z-10">
+            <div class="text-center mb-10 reveal">
+                <p class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-2">Share The Love</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-gold-light font-bold mb-4">Send Your Wishes</h2>
+                <div class="w-24 h-[2px] bg-gold mx-auto mb-4"></div>
+                <p class="text-sm text-ivory/80">Drop a New Year wish or blessing back to the MURMU FAMILY!</p>
+            </div>
+
+            <div class="bg-maroon-dark/75 rounded-3xl p-8 sm:p-10 border border-gold/50 shadow-2xl reveal">
+                <form id="wishes-form" class="space-y-6">
+                    <div>
+                        <label for="sender-name" class="block text-xs uppercase tracking-wider text-gold-light font-semibold mb-2">Your Name *</label>
+                        <input
+                            type="text"
+                            id="sender-name"
+                            required
+                            placeholder="Enter your name"
+                            class="w-full px-4 py-3 rounded-xl bg-ivory text-maroon-dark border border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="sender-message" class="block text-xs uppercase tracking-wider text-gold-light font-semibold mb-2">Your New Year Wish *</label>
+                        <textarea
+                            id="sender-message"
+                            rows="4"
+                            required
+                            placeholder="Write your New Year 2027 wishes for the MURMU FAMILY..."
+                            class="w-full px-4 py-3 rounded-xl bg-ivory text-maroon-dark border border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold resize-none"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-maroon-dark font-semibold py-3.5 rounded-full shadow-lg hover:shadow-gold/30 hover:scale-[1.01] transition uppercase tracking-wider text-sm"
+                    >
+                        Send New Year Wish
+                    </button>
+                </form>
+
+                <!-- Live Confirmation Box (Hidden by default) -->
+                <div id="wish-confirmation" class="hidden text-center py-8 space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold text-maroon-dark flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-gold-light font-bold">Wish Received!</h3>
+                    <p id="confirmation-text" class="text-sm text-ivory/90 leading-relaxed"></p>
+                    <button
+                        id="reset-wish-btn"
+                        class="text-xs uppercase tracking-widest text-gold-light underline hover:text-white transition"
+                    >
+                        Send another wish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Submitted Wishes Wall -->
+            <div id="wishes-wall-wrapper" class="hidden mt-12 reveal">
+                <h3 class="font-serif text-2xl text-gold-light text-center mb-6">Recent Wishes &amp; Blessings</h3>
+                <div id="wishes-wall" class="space-y-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-maroon-dark text-ivory py-14 px-4 border-t border-gold/40 text-center">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <h2 class="font-serif font-semibold text-2xl sm:text-4xl text-gold-light tracking-normal">With Best Wishes From MURMU FAMILY</h2>
+            <p class="font-serif italic text-ivory/80 text-sm sm:text-base">
+                Wishing you and your family a joyous, peaceful, and prosperous 2027!
+            </p>
+            <p class="text-gold font-semibold tracking-wider text-xs sm:text-sm uppercase pt-2">
+                #MurmuFamily2027
+            </p>
+            <div class="pt-6">
+                <a
+                    href="#home"
+                    class="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-gold-light border border-gold/40 px-5 py-2.5 rounded-full hover:bg-gold hover:text-maroon-dark transition"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                    Back to Top
+                </a>
+            </div>
+            <p class="text-[11px] text-ivory/40 pt-6">
+                &copy; 2027 MURMU FAMILY. Crafted with warmth &amp; sparkles.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Background Music Toggle Button -->
+    <button
+        id="music-toggle"
+        aria-label="Toggle Background Music"
+        title="Play / Pause Festive Melody"
+        class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-maroon text-gold-light border-2 border-gold shadow-2xl hover:scale-110 transition flex items-center justify-center"
+    >
+        <!-- Play/Music Icon -->
+        <svg id="music-icon-play" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+        </svg>
+        <!-- Pause Icon -->
+        <svg id="music-icon-pause" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+    </button>
+
+    <!-- Main JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Sticky Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Floating Golden Petals & Sparkles Generator
+            const sparklesContainer = document.getElementById('sparkles-container');
+            const colors = ['#D4AF37', '#F0D87E', '#FAF6F0', '#E8C568'];
+            const particleCount = 18;
+
+            for (let i = 0; i < particleCount; i++) {
+                const el = document.createElement('div');
+                el.classList.add('sparkle-petal');
+                const isSparkle = i % 2 === 0;
+                const size = isSparkle ? Math.random() * 6 + 4 : Math.random() * 9 + 9;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const duration = Math.random() * 8 + 10;
+                const delay = Math.random() * 10;
+
+                el.style.left = `${left}vw`;
+                el.style.width = `${size}px`;
+                el.style.height = isSparkle ? `${size}px` : `${size * 1.2}px`;
+                el.style.backgroundColor = color;
+                el.style.borderRadius = isSparkle ? '50%' : '60% 40% 60% 40%';
+                if (isSparkle) {
+                    el.style.boxShadow = `0 0 8px ${color}`;
+                }
+                el.style.animationDuration = `${duration}s, ${Math.random() * 3 + 2}s`;
+                el.style.animationDelay = `${delay}s, 0s`;
+
+                sparklesContainer.appendChild(el);
+            }
+
+            // 3. Live Countdown Timer to January 1, 2027 00:00:00 IST
+            const newYearDate = new Date('January 1, 2027 00:00:00 GMT+0530').getTime();
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const countdownGrid = document.getElementById('countdown-grid');
+            const countdownDone = document.getElementById('countdown-done');
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = newYearDate - now;
+
+                if (distance <= 0) {
+                    countdownGrid.classList.add('hidden');
+                    countdownDone.classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 4. Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // 5. Interactive Wishes Form Handling
+            const wishesForm = document.getElementById('wishes-form');
+            const wishConfirmation = document.getElementById('wish-confirmation');
+            const confirmationText = document.getElementById('confirmation-text');
+            const resetWishBtn = document.getElementById('reset-wish-btn');
+            const wishesWallWrapper = document.getElementById('wishes-wall-wrapper');
+            const wishesWall = document.getElementById('wishes-wall');
+
+            wishesForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const message = document.getElementById('sender-message').value.trim();
+
+                confirmationText.innerHTML = `Thank you so much, <strong>${name}</strong>! Your lovely wish truly made our day. Wishing you a wonderful 2027!`;
+
+                // Create and prepend the wish card to the Wishes Wall
+                const wishCard = document.createElement('div');
+                wishCard.className = 'bg-maroon-dark/60 border border-gold/40 rounded-2xl p-5 text-left shadow-lg';
+                wishCard.innerHTML = `
+                    <p class="text-ivory/90 text-sm sm:text-base italic mb-2">"${message.replace(/</g, '&lt;').replace(/>/g, '&gt;')}"</p>
+                    <p class="text-gold-light text-xs uppercase tracking-widest font-semibold">— ${name.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+                `;
+                wishesWall.prepend(wishCard);
+                wishesWallWrapper.classList.remove('hidden');
+
+                wishesForm.classList.add('hidden');
+                wishConfirmation.classList.remove('hidden');
+            });
+
+            resetWishBtn.addEventListener('click', () => {
+                wishesForm.reset();
+                wishConfirmation.classList.add('hidden');
+                wishesForm.classList.remove('hidden');
+            });
+
+            // 6. Gentle Synthesized Festive Melody (Web Audio API)
+            const musicBtn = document.getElementById('music-toggle');
+            const iconPlay = document.getElementById('music-icon-play');
+            const iconPause = document.getElementById('music-icon-pause');
+            let audioCtx = null;
+            let isPlaying = false;
+            let melodyTimer = null;
+
+            // Warm celebratory chime notes (Hz)
+            const notes = [392.00, 440.00, 493.88, 523.25, 659.25, 587.33, 523.25, 392.00];
+            let noteIndex = 0;
+
+            function playNextNote() {
+                if (!isPlaying || !audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[noteIndex], audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.3);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.4);
+
+                noteIndex = (noteIndex + 1) % notes.length;
+                melodyTimer = setTimeout(playNextNote, 800);
+            }
+
+            function startMusic() {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    if (!isPlaying) {
+                        isPlaying = true;
+                        iconPlay.classList.add('hidden');
+                        iconPause.classList.remove('hidden');
+                        musicBtn.classList.add('music-playing');
+                        playNextNote();
+                    }
+                } catch (err) {
+                    console.warn('Audio playback not supported:', err);
+                }
+            }
+
+            musicBtn.addEventListener('click', () => {
+                try {
+                    if (!isPlaying) {
+                        startMusic();
+                    } else {
+                        isPlaying = false;
+                        iconPlay.classList.remove('hidden');
+                        iconPause.classList.add('hidden');
+                        musicBtn.classList.remove('music-playing');
+                        clearTimeout(melodyTimer);
+                    }
+                } catch (err) {
+                    console.warn('Audio playback not supported:', err);
+                }
+            });
+
+            // 7. Interactive Envelope (Chitthi) Open Handler
+            const envelopeOverlay = document.getElementById('envelope-overlay');
+            const openSealBtn = document.getElementById('open-seal-btn');
+
+            if (openSealBtn && envelopeOverlay) {
+                openSealBtn.addEventListener('click', () => {
+                    envelopeOverlay.classList.add('opening');
+                    startMusic();
+                    setTimeout(() => {
+                        envelopeOverlay.classList.add('opened');
+                    }, 550);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
